@@ -3,7 +3,6 @@ from frappe.utils import nowdate, flt, cint, cstr,now_datetime
 from erpnext.manufacturing.doctype.work_order.work_order import WorkOrder
 from erpnext.stock.doctype.stock_entry.stock_entry import StockEntry
 from chemical.api import se_cal_rate_qty, se_repack_cal_rate_qty, cal_actual_valuations
-from six import iteritems
 from frappe import msgprint, _
 # from chemical.batch_valuation import set_incoming_rate
 

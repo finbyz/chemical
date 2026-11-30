@@ -4,3 +4,6 @@
 *.swp
 tags
 chemical/docs/current
+node_modules
+__pycache__
+chemical/public/dist

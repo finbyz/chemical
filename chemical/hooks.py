@@ -10,6 +10,7 @@ app_icon = "octicon octicon-beaker"
 app_color = "Orange"
 app_email = "info@finbyz.com"
 app_license = "GPL 3.0"
+required_apps = ["erpnext"]
 
 app_include_js = [
 	"chemical.bundle.js"

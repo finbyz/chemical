@@ -16,7 +16,6 @@ from erpnext.stock.doctype.batch.batch import get_batch_no, get_batch_qty
 import json
 
 from erpnext.controllers.stock_controller import StockController
-from six import string_types
 
 form_grid_templates = {
 	"items": "templates/form_grid/stock_entry_grid.html"
@@ -550,7 +549,7 @@ def get_uom_details(item_code, uom, qty):
 
 @frappe.whitelist()
 def get_warehouse_details(args):
-	if isinstance(args, string_types):
+	if isinstance(args, str):
 		args = json.loads(args)
 
 	args = frappe._dict(args)
