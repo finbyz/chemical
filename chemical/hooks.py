@@ -169,6 +169,12 @@ override_doctype_dashboards = {
 # update_entries_after.build = build
 
 
-from chemical.chemical.override.monkey_patch.serial_batch_bundle import create_batch
-from erpnext.stock.serial_batch_bundle import SerialBatchCreation
-SerialBatchCreation.create_batch = create_batch
+# Monkey patch is applied only when erpnext is importable, so hooks.py can be
+# loaded during `bench build` / Docker image builds before erpnext is installed.
+try:
+	from erpnext.stock.serial_batch_bundle import SerialBatchCreation
+	from chemical.chemical.override.monkey_patch.serial_batch_bundle import create_batch
+
+	SerialBatchCreation.create_batch = create_batch
+except ImportError:
+	pass
