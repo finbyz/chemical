@@ -517,8 +517,8 @@ def cal_rate_for_finished_item(self):
 										/ item_map[self.based_on]["quantity"]
 									)
 
-								based_on_qty_ratio = d.quantity / (
-									self.fg_completed_quantity or self.fg_completed_qty
+								based_on_qty_ratio = flt(d.quantity) / (
+									flt(self.fg_completed_quantity) or flt(self.fg_completed_qty)
 								)
 								if self.based_on:
 									d.batch_yield = flt(
@@ -623,7 +623,7 @@ def cal_rate_for_finished_item(self):
 										/ item_map[self.based_on]["qty"]
 									)
 
-								based_on_qty_ratio = d.qty / (self.fg_completed_qty)
+								based_on_qty_ratio = flt(d.qty) / flt(self.fg_completed_qty)
 								if self.based_on:
 									d.batch_yield = flt(
 										(d.qty * d.concentration)
